@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUNAM MEHANDI DESIGN BOOK</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: #fff0f5;
+  color: #632b40;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+  background: linear-gradient(135deg,#8e3157,#e7a4b7,#a75a71);
+  color: white;
+}
+
+header h1 {
+  margin: 5px;
+  font-size: 27px;
+  letter-spacing: 2px;
+}
+
+header p {
+  margin: 5px;
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  justify-content: flex-start;
+}
+
+.categories button {
+  border: 1px solid #bd718c;
+  border-radius: 20px;
+  padding: 10px 15px;
+  background: white;
+  color: #81344f;
+  white-space: nowrap;
+}
+
+.categories button.active {
+  background: #963e60;
+  color: white;
+}
+
+.book-area {
+  padding: 15px 10px 25px;
+  text-align: center;
+}
+
+.book {
+  width: min(92vw, 430px);
+  min-height: 490px;
+  margin: auto;
+  background: #fffaf0;
+  border: 8px solid #b77a43;
+  border-radius: 8px 18px 18px 8px;
+  box-shadow: 0 12px 30px #713d4d45;
+  position: relative;
+  overflow: hidden;
+  transform-origin: left center;
+}
+
+.book:before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: #d5b37d;
+  z-index: 2;
+}
+
+.page {
+  padding: 20px 18px;
+  min-height: 474px;
+}
+
+.page h2 {
+  font-size: 19px;
+  color: #91405e;
+  margin: 3px;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #a77b58;
+}
+
+.design {
+  width: 100%;
+  height: 340px;
+  margin-top: 10px;
+  background: #fffdf6;
+  border: 1px solid #e6c99e;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.design svg {
+  width: 100%;
+  height: 100%;
+  max-width: 320px;
+}
+
+.controls {
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  border: none;
+  background: #963e60;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 15px;
+}
+
+.controls button:disabled {
+  opacity: .4;
+}
+
+.info {
+  text-align: center;
+  padding: 10px;
+  color: #87425a;
+}
+
+footer {
+  background: #81344f;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  margin-top: 25px;
+}
+
+#zoomLayer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000d;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#zoomLayer .zoomBox {
+  background: white;
+  border-radius: 12px;
+  width: 95%;
+  max-width: 500px;
+  padding: 15px;
+}
+
+#zoomImage {
+  width: 100%;
+  height: 70vh;
+}
+
+#zoomImage svg {
+  width: 100%;
+  height: 100%;
+}
+
+.close {
+  float: right;
+  padding: 8px 15px;
+  background: #963e60;
+  color: white;
+  border: none;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌸 PUNAM 🌸</h1>
+  <h2>MEHANDI DESIGN BOOK</h2>
+  <p>A Beautiful World of Mehndi Art</p>
+</header>
+
+<div class="categories" id="categories"></div>
+
+<div class="book-area">
+
+  <div class="book" id="book">
+    <div class="page">
+      <h2 id="designTitle">Bridal Mehndi Design</h2>
+      <p class="page-number" id="pageNumber">Page 1 / 100</p>
+
+      <div class="design" id="design"></div>
+
+      <p>❀ PUNAM MEHANDI COLLECTION ❀</p>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="previousPage()">❮ Previous</button>
+    <button onclick="nextPage()">Next ❯</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="toggleFavorite()">❤️ Favourite</button>
+    <button onclick="zoomDesign()">🔍 Zoom</button>
+    <button onclick="downloadDesign()">⬇ Download</button>
+  </div>
+
+  <div class="info" id="favoriteInfo">
+    Page 1 of 100
+  </div>
+
+</div>
+
+<div id="zoomLayer">
+  <div class="zoomBox">
+    <button class="close" onclick="closeZoom()">Close ✕</button>
+    <div id="zoomImage"></div>
+  </div>
+</div>
+
+<footer>
+  <h2>PUNAM MEHANDI DESIGN</h2>
+  <p>Beautiful Mehndi Designs Collection</p>
+  <p>Contact details coming soon</p>
+</footer>
+
+<script>
+
+const categories = [
+  "All Designs",
+  "Bridal",
+  "Arabic",
+  "Gujarati",
+  "Rajasthani",
+  "Front Hand",
+  "Back Hand",
+  "Finger",
+  "Full Hand",
+  "Foot"
+];
+
+const types = [
+  "Bridal","Arabic","Gujarati","Rajasthani",
+  "Front Hand","Back Hand","Finger","Full Hand","Foot"
+];
+
+let currentPage = 0;
+let selectedCategory = "All Designs";
+let favorites = [];
+
+const categoryBox = document.getElementById("categories");
+
+categories.forEach(category => {
+  const button = document.createElement("button");
+  button.textContent = category;
+
+  if(category === "All Designs") {
+    button.classList.add("active");
+  }
+
+  button.onclick = () => {
+    selectedCategory = category;
+    currentPage = 0;
+
+    document.querySelectorAll(".categories button")
+      .forEach(b => b.classList.remove("active"));
+
+    button.classList.add("active");
+    showPage();
+  };
+
+  categoryBox.appendChild(button);
+});
+
+function getType(index) {
+  return types[index % types.length];
+}
+
+function createDesign(index) {
+  const seed = index + 1;
+  let flowers = "";
+
+  for(let i=0; i<12; i++) {
+    const angle = i * 30;
+    flowers += `
+      <g transform="rotate(${angle} 160 170)">
+        <ellipse cx="160" cy="115" rx="10"
+          ry="${15 + (seed%7)}"
+          fill="none" stroke="#753a24" stroke-width="2"/>
+      </g>`;
+  }
+
+  let dots = "";
+
+  for(let i=0; i<36; i++) {
+    const angle = i * 10;
+    dots += `
+      <g transform="rotate(${angle} 160 170)">
+        <circle cx="160" cy="82"
+          r="${2 + (seed%3)}" fill="#8c4528"/>
+      </g>`;
+  }
+
+  let fingers = "";
+
+  for(let i=0; i<5; i++) {
+    const x = 65 + i*48;
+    const height = 70 + ((seed+i*13)%55);
+
+    fingers += `
+      <rect x="${x}" y="${310-height}"
+        width="22" height="${height}"
+        rx="11" fill="none"
+        stroke="#71351f" stroke-width="3"/>
+      <path d="M${x+3} ${310-height+25}
+        Q${x+11} ${310-height+12} ${x+19} ${310-height+25}"
+        fill="none" stroke="#71351f" stroke-width="2"/>
+    `;
+  }
+
+  return `
+  <svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 320 390">
+
+    <rect width="320" height="390" fill="#fffdf6"/>
+
+    <g fill="none" stroke="#854529" stroke-width="2">
+
+      <circle cx="160" cy="170" r="${35+seed%8}"/>
+      <circle cx="160" cy="170" r="48"/>
+      ${flowers}
+      ${dots}
+
+      <circle cx="160" cy="170" r="12"
+        fill="#854529"/>
+
+      <path d="M160 220 Q110 250 160 290
+        Q210 250 160 220Z"/>
+
+      <path d="M160 220 Q130 260 160 290
+        Q190 260 160 220"/>
+
+      ${fingers}
+
+      <path d="M50 340 Q160 370 270 340"/>
+      <path d="M60 350 Q160 380 260 350"/>
+
+    </g>
+
+    <text x="160" y="375"
+      text-anchor="middle"
+      fill="#854529"
+      font-size="10">
+      PUNAM MEHANDI DESIGN
+    </text>
+
+  </svg>`;
+}
+
+function getFilteredPages() {
+  let pages = Array.from({length:100}, (_,i) => i);
+
+  if(selectedCategory !== "All Designs") {
+    pages = pages.filter(i => getType(i) === selectedCategory);
+  }
+
+  return pages;
+}
+
+function showPage() {
+  const pages = getFilteredPages();
+
+  if(pages.length === 0) return;
+
+  currentPage = Math.max(0,
+    Math.min(currentPage,pages.length-1));
+
+  const actualIndex = pages[currentPage];
+
+  document.getElementById("designTitle").textContent =
+    getType(actualIndex) + " Mehndi Design";
+
+  document.getElementById("pageNumber").textContent =
+    "Page " + (currentPage+1) + " / " + pages.length;
+
+  document.getElementById("design").innerHTML =
+    createDesign(actualIndex);
+
+  document.getElementById("favoriteInfo").textContent =
+    favorites.includes(actualIndex)
+    ? "❤️ Saved in Favourite"
+    : "Page " + (currentPage+1) + " of " + pages.length;
+}
+
+function nextPage() {
+  currentPage++;
+  showPage();
+}
+
+function previousPage() {
+  currentPage--;
+  showPage();
+}
+
+function toggleFavorite() {
+  const actualIndex = getFilteredPages()[currentPage];
+
+  if(favorites.includes(actualIndex)) {
+    favorites = favorites.filter(i => i !== actualIndex);
+  } else {
+    favorites.push(actualIndex);
+  }
+
+  showPage();
+}
+
+function zoomDesign() {
+  document.getElementById("zoomImage").innerHTML =
+    document.getElementById("design").innerHTML;
+
+  document.getElementById("zoomLayer").style.display = "flex";
+}
+
+function closeZoom() {
+  document.getElementById("zoomLayer").style.display = "none";
+}
+
+function downloadDesign() {
+  const svg = document.querySelector("#design svg");
+  const blob = new Blob(
+    [new XMLSerializer().serializeToString(svg)],
+    {type:"image/svg+xml"}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Punam-Mehndi-Design-" +
+    (getFilteredPages()[currentPage]+1) + ".svg";
+
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+// Mobile swipe support
+let touchStart = 0;
+
+document.getElementById("book").addEventListener(
+  "touchstart", e => {
+    touchStart = e.changedTouches[0].screenX;
+  }
+);
+
+document.getElementById("book").addEventListener(
+  "touchend", e => {
+    const difference =
+      e.changedTouches[0].screenX-touchStart;
+
+    if(difference < -50) nextPage();
+    if(difference > 50) previousPage();
+  }
+);
+
+showPage();
+
+</script>
+
+</body>
+</html>
