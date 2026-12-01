@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e8ed">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7e7ec">
 
 <title>PUNAM MEHANDI DESIGN BOOK</title>
 
@@ -11,283 +11,308 @@
 *{box-sizing:border-box}
 
 :root{
- --pink:#b84f7d;
- --dark:#71334f;
- --gold:#c49a55;
- --cream:#fffaf3;
- --light:#fbeaf1;
+ --pink:#a83f70;
+ --gold:#c49b59;
+ --cream:#fffaf2;
+ --dark:#63344b;
 }
 
 body{
  margin:0;
- font-family:Georgia,serif;
  color:var(--dark);
- background:linear-gradient(135deg,#fff8f5,#f8e4ef,#f3eafa);
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#fff8f5,#f7e5ed,#f1e8f3);
 }
 
 header{
  text-align:center;
- padding:30px 15px 25px;
- background:linear-gradient(135deg,#f7dce8,#fff0e8,#eadcf5);
- border-bottom:3px solid #e8c8d5;
- box-shadow:0 7px 25px #9e537522;
+ padding:23px 10px 18px;
+ background:linear-gradient(135deg,#f4d9e5,#fff0e8,#eadcf3);
+ border-bottom:2px solid #e4c4d1;
 }
 
 .logo{
- font-size:clamp(25px,6vw,42px);
+ font-size:clamp(25px,6vw,38px);
  font-weight:bold;
- letter-spacing:2px;
- line-height:1.3;
- color:#963c69;
+ line-height:1.25;
+ letter-spacing:1px;
+ color:#913d67;
 }
 
-.subtitle{
- font-family:Arial,sans-serif;
- font-size:13px;
- letter-spacing:4px;
- margin-top:10px;
- color:#986b7d;
+.gold-line{
+ width:65px;
+ height:3px;
+ background:var(--gold);
+ border-radius:5px;
+ margin:12px auto 0;
 }
 
-.email{
- display:inline-block;
- margin-top:16px;
- background:#fff;
- border:1px solid #e7c5d5;
- border-radius:30px;
- padding:10px 17px;
- font-family:Arial,sans-serif;
- font-size:12px;
- font-weight:bold;
- letter-spacing:.5px;
-}
-
-.container{
- width:min(950px,100%);
+main{
+ max-width:750px;
  margin:auto;
- padding:20px 14px 35px;
+ padding:18px 12px 30px;
 }
 
-.intro{
+.book-title{
  text-align:center;
- padding:18px 5px;
-}
-
-.intro h2{
- font-size:25px;
- color:#9b4770;
- margin:0 0 10px;
-}
-
-.intro p{
- font-family:Arial,sans-serif;
- color:#846779;
- font-size:14px;
-}
-
-.toolbar{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:9px;
- margin:18px 0;
-}
-
-.toolbar button,.controls button{
- border:1px solid #e8c5d5;
- background:#fff;
- color:#91456d;
- padding:11px 17px;
- border-radius:25px;
- font-size:13px;
- font-weight:bold;
- cursor:pointer;
-}
-
-.toolbar button.active,
-.controls button.primary{
- background:#a84776;
- color:white;
-}
-
-.search{
- width:100%;
- padding:14px 17px;
- border:1px solid #e5c2d3;
- border-radius:30px;
- background:#fff;
- font-size:15px;
- outline:none;
- margin-bottom:18px;
-}
-
-.book-heading{
- text-align:center;
- margin:20px 0 12px;
-}
-
-.book-heading h2{
- font-size:22px;
- margin:0;
- color:#913d68;
+ margin:8px 0 18px;
+ font-size:20px;
  letter-spacing:2px;
+ color:#98466e;
 }
 
-.book-heading p{
- font-family:Arial,sans-serif;
- font-size:12px;
- color:#967286;
-}
-
-.book-shell{
- max-width:650px;
- margin:20px auto;
- padding:13px;
- background:linear-gradient(135deg,#c59b5e,#f4dfb7,#b88949);
- border-radius:13px;
- box-shadow:0 15px 35px #69412b35;
+.book-frame{
+ max-width:620px;
+ margin:auto;
+ padding:10px;
+ border-radius:12px;
+ background:linear-gradient(135deg,#a77a40,#f4dfb8,#b78c4e);
+ box-shadow:0 15px 35px #65452d35;
 }
 
 .book{
  position:relative;
+ height:490px;
  width:100%;
- min-height:450px;
+ overflow:hidden;
  background:#fffaf2;
  border-radius:5px;
- overflow:hidden;
- perspective:1400px;
- box-shadow:inset 0 0 20px #8e63331c;
+ perspective:1800px;
+ box-shadow:inset 0 0 18px #8b67351c;
 }
 
-.book:before{
+.book::before{
  content:"";
  position:absolute;
+ left:0;
  top:0;
  bottom:0;
- left:0;
- width:12px;
- background:linear-gradient(90deg,#b18b59,#f5e7c9);
- z-index:3;
+ width:13px;
+ background:linear-gradient(90deg,#a27a46,#f5e7ca);
+ z-index:5;
  pointer-events:none;
 }
 
-.page{
+.static-page{
  position:absolute;
  inset:0;
- padding:22px 22px 35px 30px;
+ padding:20px 18px 38px 29px;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  background:
- repeating-linear-gradient(
-  0deg,
-  transparent,
-  transparent 34px,
-  #d9c6a21a 35px
- ),
- #fffdf8;
- transform-origin:left center;
- backface-visibility:hidden;
- -webkit-backface-visibility:hidden;
- transition:transform .65s ease;
+ linear-gradient(90deg,#eee0c8 0,#fffdf8 12px,#fffdf8 100%);
 }
 
-.page.flipping{
- transform:rotateY(-180deg);
-}
-
-.page img{
- display:block;
- max-width:100%;
+.design-image{
  width:100%;
- height:340px;
+ height:390px;
  object-fit:contain;
- border:5px solid white;
- box-shadow:0 5px 18px #70553a25;
+ display:block;
  background:#fff;
+ border:5px solid white;
+ box-shadow:0 5px 18px #60452d24;
+ cursor:zoom-in;
 }
 
-.page-title{
- text-align:center;
- margin-top:15px;
+.design-name{
+ margin-top:13px;
+ font-size:15px;
  font-weight:bold;
- font-size:17px;
- color:#8d4167;
  letter-spacing:1px;
+ color:#914369;
+ text-align:center;
 }
 
 .page-number{
  position:absolute;
  bottom:12px;
  right:20px;
- font-family:Arial,sans-serif;
- font-size:12px;
- color:#a28a70;
+ font:12px Arial,sans-serif;
+ color:#a38b70;
 }
 
-.tap-hint{
- text-align:center;
- font-family:Arial,sans-serif;
- font-size:12px;
- color:#916b7d;
- margin:12px 0;
+/* REALISTIC TURNING SHEET */
+
+.turn-sheet{
+ position:absolute;
+ inset:0;
+ z-index:4;
+ transform-style:preserve-3d;
+ transform-origin:left center;
+ pointer-events:none;
 }
+
+.turn-sheet.turn-forward{
+ animation:turnForward .85s cubic-bezier(.55,.08,.25,1) forwards;
+}
+
+.turn-sheet.turn-backward{
+ animation:turnBackward .85s cubic-bezier(.55,.08,.25,1) forwards;
+}
+
+.face{
+ position:absolute;
+ inset:0;
+ padding:20px 18px 38px 29px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ background:#fffdf8;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+}
+
+.face.front{
+ transform:rotateY(0deg);
+}
+
+.face.back{
+ transform:rotateY(180deg);
+ background:linear-gradient(90deg,#fffdf8,#f4ead9);
+}
+
+.face img{
+ width:100%;
+ height:390px;
+ object-fit:contain;
+ background:white;
+ border:5px solid white;
+ box-shadow:0 5px 18px #60452d24;
+}
+
+.face .caption{
+ margin-top:13px;
+ font-size:15px;
+ font-weight:bold;
+ color:#914369;
+ letter-spacing:1px;
+}
+
+@keyframes turnForward{
+ 0%{transform:rotateY(0deg)}
+ 35%{box-shadow:10px 0 20px #3a251d35}
+ 100%{transform:rotateY(-180deg)}
+}
+
+@keyframes turnBackward{
+ 0%{transform:rotateY(0deg)}
+ 35%{box-shadow:10px 0 20px #3a251d35}
+ 100%{transform:rotateY(180deg)}
+}
+
+/* CONTROLS */
 
 .controls{
  display:flex;
  justify-content:center;
  align-items:center;
+ gap:15px;
  flex-wrap:wrap;
- gap:10px;
- margin:18px 0;
+ margin:20px 0 10px;
+}
+
+.controls button{
+ border:1px solid #e3bfd0;
+ border-radius:30px;
+ padding:12px 20px;
+ background:white;
+ color:#91456d;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.controls button.primary{
+ background:#a84776;
+ color:white;
+}
+
+.controls button:disabled{
+ opacity:.4;
 }
 
 .counter{
- font-family:Arial,sans-serif;
- font-size:13px;
+ font:bold 13px Arial,sans-serif;
  color:#87526e;
- font-weight:bold;
 }
 
-.actions{
+/* FULL SCREEN PHOTO VIEWER */
+
+.lightbox{
+ position:fixed;
+ inset:0;
+ z-index:1000;
+ background:#100c12f5;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:55px 12px 75px;
+}
+
+.lightbox.open{
+ display:flex;
+}
+
+.lightbox img{
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+}
+
+.close{
+ position:absolute;
+ top:12px;
+ right:17px;
+ border:0;
+ color:white;
+ background:#ffffff20;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ font-size:25px;
+}
+
+.photo-controls{
+ position:absolute;
+ bottom:15px;
+ left:0;
+ right:0;
  display:flex;
  justify-content:center;
- gap:10px;
- flex-wrap:wrap;
- margin:15px 0;
+ align-items:center;
+ gap:14px;
 }
 
-.actions button{
+.photo-controls button{
  border:0;
- padding:11px 17px;
  border-radius:25px;
- background:#f4dce8;
- color:#853d65;
+ padding:11px 18px;
+ color:#71334f;
+ background:#f7e4ec;
  font-weight:bold;
 }
 
-footer{
- text-align:center;
- padding:25px 12px;
- background:#f2dce7;
- margin-top:30px;
- color:#87516e;
- font-size:13px;
+.photo-count{
+ color:white;
+ font:13px Arial,sans-serif;
 }
-
-footer strong{
- letter-spacing:2px;
-}
-
-.hidden{display:none!important}
 
 @media(max-width:480px){
- .book{min-height:420px}
- .page{padding:18px 15px 35px 23px}
- .page img{height:310px}
- .logo{letter-spacing:1px}
- .book-shell{padding:8px}
+ .book{height:440px}
+ .static-page,.face{
+  padding:15px 13px 35px 24px;
+ }
+ .design-image,.face img{height:345px}
+ .book-frame{padding:7px}
+ .book-title{font-size:18px}
+}
+
+@media(max-height:650px){
+ .book{height:390px}
+ .design-image,.face img{height:285px}
 }
 </style>
 </head>
@@ -299,51 +324,27 @@ footer strong{
   🌸 PUNAM MEHANDI<br>
   DESIGN BOOK 🌸
  </div>
-
- <div class="subtitle">
-  BEAUTIFUL MEHANDI COLLECTION
- </div>
-
- <div class="email">
-  THAKORVISHAL6794@GMAIL.COM
- </div>
+ <div class="gold-line"></div>
 </header>
 
-<main class="container">
+<main>
 
- <section class="intro">
-  <h2>✦ EXPLORE BEAUTIFUL DESIGNS ✦</h2>
-  <p>DISCOVER YOUR FAVOURITE MEHANDI DESIGNS</p>
- </section>
-
- <input
-  type="search"
-  class="search"
-  id="search"
-  placeholder="SEARCH DESIGN NUMBER..."
- >
-
- <div class="toolbar">
-  <button class="active" data-filter="all">ALL DESIGNS</button>
-  <button data-filter="simple">SIMPLE</button>
-  <button data-filter="bridal">BRIDAL</button>
-  <button data-filter="arabic">ARABIC</button>
-  <button data-filter="favourite">♥ FAVOURITES</button>
+ <div class="book-title">
+  ✧ MEHANDI COLLECTION ✧
  </div>
 
- <div class="book-heading">
-  <h2>✧ MEHANDI DESIGN ALBUM ✧</h2>
-  <p>TURN THE PAGE TO EXPLORE MORE</p>
- </div>
-
- <div class="book-shell">
+ <div class="book-frame">
   <div class="book" id="book">
 
-   <div class="page" id="page">
-    <img id="designImage" src="design-01.jpg"
-         alt="Mehndi Design">
+   <div class="static-page">
+    <img
+     id="mainImage"
+     class="design-image"
+     src="design-01.jpg"
+     alt="Mehndi Design 01"
+    >
 
-    <div class="page-title" id="designTitle">
+    <div class="design-name" id="designName">
      MEHANDI DESIGN 01
     </div>
 
@@ -355,227 +356,207 @@ footer strong{
   </div>
  </div>
 
- <div class="tap-hint">
-  ✨ DOUBLE TAP LEFT OR RIGHT SIDE TO TURN PAGE ✨
- </div>
-
  <div class="controls">
   <button id="previous">❮ PREVIOUS</button>
   <span class="counter" id="counter">01 / 10</span>
   <button class="primary" id="next">NEXT ❯</button>
  </div>
 
- <div class="actions">
-  <button id="favourite">♡ ADD FAVOURITE</button>
-  <button id="download">⬇ DOWNLOAD DESIGN</button>
- </div>
-
 </main>
 
-<footer>
- <strong>🌸 PUNAM MEHANDI DESIGN BOOK 🌸</strong>
- <p>BEAUTIFUL DESIGNS • ELEGANT COLLECTION</p>
- <p>THAKORVISHAL6794@GMAIL.COM</p>
-</footer>
+<!-- FULL SCREEN PHOTO -->
+
+<div class="lightbox" id="lightbox">
+ <button class="close" id="closeViewer">×</button>
+
+ <img id="fullImage" src="" alt="Full screen Mehndi Design">
+
+ <div class="photo-controls">
+  <button id="photoPrevious">❮</button>
+  <span class="photo-count" id="photoCount">01 / 10</span>
+  <button id="photoNext">❯</button>
+ </div>
+</div>
 
 <script>
-const designs = Array.from({length:10},(_,i)=>({
+const designs=Array.from({length:10},(_,i)=>({
  id:i+1,
- image:"design-"+String(i+1).padStart(2,"0")+".jpg",
- name:"MEHANDI DESIGN "+String(i+1).padStart(2,"0"),
- category:"simple"
+ src:"design-"+String(i+1).padStart(2,"0")+".jpg",
+ title:"MEHANDI DESIGN "+String(i+1).padStart(2,"0")
 }));
 
 let current=0;
-let visibleDesigns=[...designs];
-let favourites=JSON.parse(
- localStorage.getItem("punamFavourites")||"[]"
-);
+let isTurning=false;
 
-const image=document.getElementById("designImage");
-const title=document.getElementById("designTitle");
-const number=document.getElementById("pageNumber");
+const book=document.getElementById("book");
+const mainImage=document.getElementById("mainImage");
+const designName=document.getElementById("designName");
+const pageNumber=document.getElementById("pageNumber");
 const counter=document.getElementById("counter");
-const page=document.getElementById("page");
-const favButton=document.getElementById("favourite");
 
-function showDesign(index,animate=false,direction=1){
- if(!visibleDesigns.length)return;
+const lightbox=document.getElementById("lightbox");
+const fullImage=document.getElementById("fullImage");
+const photoCount=document.getElementById("photoCount");
 
- current=Math.max(0,Math.min(index,visibleDesigns.length-1));
+function updatePage(){
+ const d=designs[current];
 
- const design=visibleDesigns[current];
+ mainImage.src=d.src;
+ mainImage.alt=d.title;
+ designName.textContent=d.title;
 
- if(animate){
-  page.classList.add("flipping");
+ pageNumber.textContent=
+  "PAGE "+String(d.id).padStart(2,"0");
 
-  setTimeout(()=>{
-   setContent(design);
-   page.classList.remove("flipping");
-  },320);
- }else{
-  setContent(design);
- }
-}
-
-function setContent(design){
- image.src=design.image;
- image.alt=design.name;
- title.textContent=design.name;
- number.textContent="PAGE "+String(design.id).padStart(2,"0");
  counter.textContent=
   String(current+1).padStart(2,"0")+
   " / "+
-  String(visibleDesigns.length).padStart(2,"0");
+  String(designs.length).padStart(2,"0");
 
- updateFavourite();
+ document.getElementById("previous").disabled=current===0;
+ document.getElementById("next").disabled=
+  current===designs.length-1;
 }
 
-function nextPage(){
- if(current<visibleDesigns.length-1){
-  showDesign(current+1,true,1);
- }
+function createFace(design,side){
+ const face=document.createElement("div");
+ face.className="face "+side;
+
+ const img=document.createElement("img");
+ img.src=design.src;
+ img.alt=design.title;
+
+ const caption=document.createElement("div");
+ caption.className="caption";
+ caption.textContent=design.title;
+
+ face.append(img,caption);
+ return face;
 }
 
-function previousPage(){
- if(current>0){
-  showDesign(current-1,true,-1);
- }
-}
+function turnPage(direction){
+ if(isTurning)return;
 
-document.getElementById("next").addEventListener("click",nextPage);
-document.getElementById("previous").addEventListener("click",previousPage);
+ const nextIndex=current+direction;
 
-document.querySelectorAll(".toolbar button").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".toolbar button")
-   .forEach(b=>b.classList.remove("active"));
+ if(nextIndex<0 || nextIndex>=designs.length)return;
 
-  button.classList.add("active");
+ isTurning=true;
 
-  const filter=button.dataset.filter;
+ const oldDesign=designs[current];
+ const newDesign=designs[nextIndex];
 
-  if(filter==="all"){
-   visibleDesigns=[...designs];
-  }else if(filter==="favourite"){
-   visibleDesigns=designs.filter(d=>favourites.includes(d.id));
-  }else{
-   visibleDesigns=designs.filter(d=>d.category===filter);
-  }
+ const sheet=document.createElement("div");
+ sheet.className="turn-sheet";
 
-  current=0;
-  showDesign(0);
- });
-});
-
-document.getElementById("search").addEventListener("input",e=>{
- const q=e.target.value.trim().toLowerCase();
-
- visibleDesigns=designs.filter(d=>
-  d.name.toLowerCase().includes(q) ||
-  String(d.id)===q
+ sheet.append(
+  createFace(oldDesign,"front"),
+  createFace(newDesign,"back")
  );
 
- current=0;
- showDesign(0);
-});
+ current=nextIndex;
+ updatePage();
 
-function updateFavourite(){
- if(!visibleDesigns.length){
-  favButton.textContent="♡ ADD FAVOURITE";
-  return;
- }
+ book.appendChild(sheet);
 
- const id=visibleDesigns[current].id;
-
- favButton.textContent=favourites.includes(id)
-  ?"♥ FAVOURITED"
-  :"♡ ADD FAVOURITE";
-}
-
-favButton.addEventListener("click",()=>{
- if(!visibleDesigns.length)return;
-
- const id=visibleDesigns[current].id;
-
- if(favourites.includes(id)){
-  favourites=favourites.filter(x=>x!==id);
- }else{
-  favourites.push(id);
- }
-
- localStorage.setItem(
-  "punamFavourites",
-  JSON.stringify(favourites)
+ sheet.classList.add(
+  direction===1?"turn-forward":"turn-backward"
  );
 
- updateFavourite();
+ setTimeout(()=>{
+  sheet.remove();
+  isTurning=false;
+ },900);
+}
+
+document.getElementById("next").onclick=()=>turnPage(1);
+document.getElementById("previous").onclick=()=>turnPage(-1);
+
+/* TAP PHOTO TO OPEN FULL SCREEN */
+
+function openViewer(){
+ fullImage.src=designs[current].src;
+ photoCount.textContent=
+  String(current+1).padStart(2,"0")+
+  " / "+
+  String(designs.length).padStart(2,"0");
+
+ lightbox.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeViewer(){
+ lightbox.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+mainImage.addEventListener("click",openViewer);
+
+document.getElementById("closeViewer").onclick=closeViewer;
+
+lightbox.addEventListener("click",e=>{
+ if(e.target===lightbox)closeViewer();
 });
 
-document.getElementById("download").addEventListener("click",()=>{
- if(!visibleDesigns.length)return;
+function changeFullPhoto(direction){
+ const next=current+direction;
 
- const d=visibleDesigns[current];
- const a=document.createElement("a");
+ if(next<0 || next>=designs.length)return;
 
- a.href=d.image;
- a.download=d.image;
- document.body.appendChild(a);
- a.click();
- a.remove();
-});
+ current=next;
+ updatePage();
 
-/* DOUBLE TAP PAGE TURN:
-   Vertical scrolling does not turn pages. */
+ fullImage.src=designs[current].src;
 
-let lastTap=0;
-let startX=0;
-let startY=0;
-let moved=false;
+ photoCount.textContent=
+  String(current+1).padStart(2,"0")+
+  " / "+
+  String(designs.length).padStart(2,"0");
+}
 
-page.addEventListener("pointerdown",e=>{
- startX=e.clientX;
- startY=e.clientY;
- moved=false;
-});
+document.getElementById("photoNext").onclick=()=>{
+ changeFullPhoto(1);
+};
 
-page.addEventListener("pointermove",e=>{
- if(Math.abs(e.clientX-startX)>12 ||
-    Math.abs(e.clientY-startY)>12){
-  moved=true;
- }
-});
-
-page.addEventListener("pointerup",e=>{
- if(moved)return;
-
- const now=Date.now();
- const gap=now-lastTap;
- const width=page.clientWidth;
- const x=e.clientX-page.getBoundingClientRect().left;
-
- if(gap<430){
-  if(x>width/2){
-   nextPage();
-  }else{
-   previousPage();
-  }
-  lastTap=0;
- }else{
-  lastTap=now;
- }
-});
+document.getElementById("photoPrevious").onclick=()=>{
+ changeFullPhoto(-1);
+};
 
 document.addEventListener("keydown",e=>{
- if(e.key==="ArrowRight")nextPage();
- if(e.key==="ArrowLeft")previousPage();
+ if(lightbox.classList.contains("open")){
+  if(e.key==="Escape")closeViewer();
+  if(e.key==="ArrowRight")changeFullPhoto(1);
+  if(e.key==="ArrowLeft")changeFullPhoto(-1);
+ }else{
+  if(e.key==="ArrowRight")turnPage(1);
+  if(e.key==="ArrowLeft")turnPage(-1);
+ }
 });
 
-image.addEventListener("error",()=>{
- image.alt="IMAGE NOT FOUND: "+visibleDesigns[current].image;
+/* HORIZONTAL SWIPE ONLY - VERTICAL SCROLL IS IGNORED */
+
+let startX=0;
+let startY=0;
+
+book.addEventListener("touchstart",e=>{
+ startX=e.changedTouches[0].clientX;
+ startY=e.changedTouches[0].clientY;
+},{passive:true});
+
+book.addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].clientX-startX;
+ const dy=e.changedTouches[0].clientY-startY;
+
+ if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.5){
+  turnPage(dx<0?1:-1);
+ }
+},{passive:true});
+
+mainImage.addEventListener("error",()=>{
+ mainImage.alt="IMAGE NOT FOUND: "+designs[current].src;
 });
 
-showDesign(0);
+updatePage();
 </script>
 
 </body>
