@@ -3,174 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8e9f1">
+<meta name="theme-color" content="#f8e8ed">
+
 <title>PUNAM MEHANDI DESIGN BOOK</title>
 
 <style>
 *{box-sizing:border-box}
+
+:root{
+ --pink:#b84f7d;
+ --dark:#71334f;
+ --gold:#c49a55;
+ --cream:#fffaf3;
+ --light:#fbeaf1;
+}
+
 body{
  margin:0;
- font-family:'Segoe UI',sans-serif;
- background:linear-gradient(135deg,#fff7fb,#f4eaff,#fff5ed);
- color:#493044;
+ font-family:Georgia,serif;
+ color:var(--dark);
+ background:linear-gradient(135deg,#fff8f5,#f8e4ef,#f3eafa);
 }
+
 header{
  text-align:center;
- padding:28px 15px 22px;
- background:linear-gradient(135deg,#f8d9e9,#e9dcff);
- border-radius:0 0 28px 28px;
- box-shadow:0 5px 20px #b98ca833;
+ padding:30px 15px 25px;
+ background:linear-gradient(135deg,#f7dce8,#fff0e8,#eadcf5);
+ border-bottom:3px solid #e8c8d5;
+ box-shadow:0 7px 25px #9e537522;
 }
-header h1{
- margin:0;
- font-size:27px;
- letter-spacing:1px;
- color:#8d356b;
+
+.logo{
+ font-size:clamp(25px,6vw,42px);
+ font-weight:bold;
+ letter-spacing:2px;
+ line-height:1.3;
+ color:#963c69;
 }
-header p{margin:8px 0 0;color:#77566f}
+
+.subtitle{
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ letter-spacing:4px;
+ margin-top:10px;
+ color:#986b7d;
+}
+
 .email{
  display:inline-block;
- margin-top:12px;
- padding:9px 15px;
- border-radius:30px;
+ margin-top:16px;
  background:#fff;
+ border:1px solid #e7c5d5;
+ border-radius:30px;
+ padding:10px 17px;
+ font-family:Arial,sans-serif;
  font-size:12px;
- font-weight:700;
+ font-weight:bold;
  letter-spacing:.5px;
- color:#8d356b;
 }
-.container{max-width:900px;margin:auto;padding:18px}
+
+.container{
+ width:min(950px,100%);
+ margin:auto;
+ padding:20px 14px 35px;
+}
+
 .intro{
  text-align:center;
- padding:18px 10px;
+ padding:18px 5px;
 }
-.intro h2{color:#9b477b;margin-bottom:5px}
+
+.intro h2{
+ font-size:25px;
+ color:#9b4770;
+ margin:0 0 10px;
+}
+
+.intro p{
+ font-family:Arial,sans-serif;
+ color:#846779;
+ font-size:14px;
+}
+
+.toolbar{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin:18px 0;
+}
+
+.toolbar button,.controls button{
+ border:1px solid #e8c5d5;
+ background:#fff;
+ color:#91456d;
+ padding:11px 17px;
+ border-radius:25px;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.toolbar button.active,
+.controls button.primary{
+ background:#a84776;
+ color:white;
+}
+
 .search{
  width:100%;
  padding:14px 17px;
- border:1px solid #e8c9dc;
+ border:1px solid #e5c2d3;
  border-radius:30px;
- outline:none;
- background:white;
- font-size:15px;
-}
-.categories{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:15px 0;
-}
-.categories button{
- flex-shrink:0;
- border:0;
- border-radius:25px;
- padding:10px 17px;
  background:#fff;
- color:#8c4b78;
- font-weight:600;
- box-shadow:0 3px 10px #d9b7d633;
+ font-size:15px;
+ outline:none;
+ margin-bottom:18px;
 }
-.categories button.active{
- background:#a64d83;
- color:white;
+
+.book-heading{
+ text-align:center;
+ margin:20px 0 12px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px;
+
+.book-heading h2{
+ font-size:22px;
+ margin:0;
+ color:#913d68;
+ letter-spacing:2px;
 }
-.card{
- background:white;
- border-radius:17px;
- overflow:hidden;
- box-shadow:0 5px 18px #b58ba522;
+
+.book-heading p{
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ color:#967286;
 }
-.card img{
+
+.book-shell{
+ max-width:650px;
+ margin:20px auto;
+ padding:13px;
+ background:linear-gradient(135deg,#c59b5e,#f4dfb7,#b88949);
+ border-radius:13px;
+ box-shadow:0 15px 35px #69412b35;
+}
+
+.book{
+ position:relative;
  width:100%;
- display:block;
- aspect-ratio:3/4;
- object-fit:cover;
- background:#f5eaf0;
+ min-height:450px;
+ background:#fffaf2;
+ border-radius:5px;
+ overflow:hidden;
+ perspective:1400px;
+ box-shadow:inset 0 0 20px #8e63331c;
 }
-.card-info{
- padding:10px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:5px;
+
+.book:before{
+ content:"";
+ position:absolute;
+ top:0;
+ bottom:0;
+ left:0;
+ width:12px;
+ background:linear-gradient(90deg,#b18b59,#f5e7c9);
+ z-index:3;
+ pointer-events:none;
 }
-.card-info span{font-weight:600;font-size:13px}
-.card-info button{
- border:0;
- background:#f9e6f1;
- border-radius:20px;
- padding:8px 10px;
- color:#9b477b;
-}
-.empty{
- display:none;
- text-align:center;
- padding:30px;
- color:#956b88;
-}
-footer{
- text-align:center;
- padding:25px 10px;
- margin-top:25px;
- background:#f5e2ee;
- color:#80556f;
- font-size:13px;
-}
-.viewer{
- display:none;
- position:fixed;
+
+.page{
+ position:absolute;
  inset:0;
- z-index:100;
- background:#160d18ed;
+ padding:22px 22px 35px 30px;
+ display:flex;
+ flex-direction:column;
  align-items:center;
  justify-content:center;
- flex-direction:column;
- padding:15px;
+ background:
+ repeating-linear-gradient(
+  0deg,
+  transparent,
+  transparent 34px,
+  #d9c6a21a 35px
+ ),
+ #fffdf8;
+ transform-origin:left center;
+ backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ transition:transform .65s ease;
 }
-.viewer.show{display:flex}
-.viewer img{
- max-width:95%;
- max-height:75vh;
+
+.page.flipping{
+ transform:rotateY(-180deg);
+}
+
+.page img{
+ display:block;
+ max-width:100%;
+ width:100%;
+ height:340px;
  object-fit:contain;
- border-radius:12px;
+ border:5px solid white;
+ box-shadow:0 5px 18px #70553a25;
+ background:#fff;
 }
-.viewer-actions{
- display:flex;
- gap:12px;
- margin-top:18px;
+
+.page-title{
+ text-align:center;
+ margin-top:15px;
+ font-weight:bold;
+ font-size:17px;
+ color:#8d4167;
+ letter-spacing:1px;
 }
-.viewer button{
- border:0;
- padding:12px 18px;
- border-radius:25px;
- background:#f6ddeb;
- color:#713b60;
- font-weight:700;
-}
-.close{
+
+.page-number{
  position:absolute;
- top:17px;
+ bottom:12px;
  right:20px;
- font-size:28px;
- color:white;
- background:transparent!important;
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ color:#a28a70;
 }
-.nav{
- position:absolute;
- top:50%;
- transform:translateY(-50%);
- font-size:25px;
+
+.tap-hint{
+ text-align:center;
+ font-family:Arial,sans-serif;
+ font-size:12px;
+ color:#916b7d;
+ margin:12px 0;
 }
-.prev{left:8px}
-.next{right:8px}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- header h1{font-size:34px}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:18px 0;
+}
+
+.counter{
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ color:#87526e;
+ font-weight:bold;
+}
+
+.actions{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin:15px 0;
+}
+
+.actions button{
+ border:0;
+ padding:11px 17px;
+ border-radius:25px;
+ background:#f4dce8;
+ color:#853d65;
+ font-weight:bold;
+}
+
+footer{
+ text-align:center;
+ padding:25px 12px;
+ background:#f2dce7;
+ margin-top:30px;
+ color:#87516e;
+ font-size:13px;
+}
+
+footer strong{
+ letter-spacing:2px;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:480px){
+ .book{min-height:420px}
+ .page{padding:18px 15px 35px 23px}
+ .page img{height:310px}
+ .logo{letter-spacing:1px}
+ .book-shell{padding:8px}
 }
 </style>
 </head>
@@ -178,175 +295,287 @@ footer{
 <body>
 
 <header>
- <h1>🌸 PUNAM MEHANDI DESIGN BOOK 🌸</h1>
- <p>Beautiful Mehndi Designs Collection</p>
- <div class="email">THAKORVISHAL6794@GMAIL.COM</div>
+ <div class="logo">
+  🌸 PUNAM MEHANDI<br>
+  DESIGN BOOK 🌸
+ </div>
+
+ <div class="subtitle">
+  BEAUTIFUL MEHANDI COLLECTION
+ </div>
+
+ <div class="email">
+  THAKORVISHAL6794@GMAIL.COM
+ </div>
 </header>
 
-<div class="container">
+<main class="container">
 
  <section class="intro">
-  <h2>✨ Explore Beautiful Designs ✨</h2>
-  <p>Find your favourite Mehndi design</p>
+  <h2>✦ EXPLORE BEAUTIFUL DESIGNS ✦</h2>
+  <p>DISCOVER YOUR FAVOURITE MEHANDI DESIGNS</p>
  </section>
 
- <input class="search" id="search" placeholder="🔍 Search Mehndi Designs...">
+ <input
+  type="search"
+  class="search"
+  id="search"
+  placeholder="SEARCH DESIGN NUMBER..."
+ >
 
- <div class="categories">
-  <button class="active" onclick="filterDesigns('all',this)">All Designs</button>
-  <button onclick="filterDesigns('bridal',this)">Bridal</button>
-  <button onclick="filterDesigns('simple',this)">Simple</button>
-  <button onclick="filterDesigns('arabic',this)">Arabic</button>
-  <button onclick="filterDesigns('favourite',this)">❤️ Favourites</button>
+ <div class="toolbar">
+  <button class="active" data-filter="all">ALL DESIGNS</button>
+  <button data-filter="simple">SIMPLE</button>
+  <button data-filter="bridal">BRIDAL</button>
+  <button data-filter="arabic">ARABIC</button>
+  <button data-filter="favourite">♥ FAVOURITES</button>
  </div>
 
- <div class="grid" id="grid"></div>
- <div class="empty" id="empty">No designs found 🌸</div>
+ <div class="book-heading">
+  <h2>✧ MEHANDI DESIGN ALBUM ✧</h2>
+  <p>TURN THE PAGE TO EXPLORE MORE</p>
+ </div>
 
-</div>
+ <div class="book-shell">
+  <div class="book" id="book">
+
+   <div class="page" id="page">
+    <img id="designImage" src="design-01.jpg"
+         alt="Mehndi Design">
+
+    <div class="page-title" id="designTitle">
+     MEHANDI DESIGN 01
+    </div>
+
+    <div class="page-number" id="pageNumber">
+     PAGE 01
+    </div>
+   </div>
+
+  </div>
+ </div>
+
+ <div class="tap-hint">
+  ✨ DOUBLE TAP LEFT OR RIGHT SIDE TO TURN PAGE ✨
+ </div>
+
+ <div class="controls">
+  <button id="previous">❮ PREVIOUS</button>
+  <span class="counter" id="counter">01 / 10</span>
+  <button class="primary" id="next">NEXT ❯</button>
+ </div>
+
+ <div class="actions">
+  <button id="favourite">♡ ADD FAVOURITE</button>
+  <button id="download">⬇ DOWNLOAD DESIGN</button>
+ </div>
+
+</main>
 
 <footer>
- <h3>🌷 PUNAM MEHANDI DESIGN BOOK 🌷</h3>
- <p>Made with love for Mehndi lovers</p>
- <p>Contact: THAKORVISHAL6794@GMAIL.COM</p>
+ <strong>🌸 PUNAM MEHANDI DESIGN BOOK 🌸</strong>
+ <p>BEAUTIFUL DESIGNS • ELEGANT COLLECTION</p>
+ <p>THAKORVISHAL6794@GMAIL.COM</p>
 </footer>
-
-<div class="viewer" id="viewer">
- <button class="close" onclick="closeViewer()">✕</button>
- <button class="nav prev" onclick="changeImage(-1)">❮</button>
- <img id="bigImage" src="" alt="Mehndi Design">
- <button class="nav next" onclick="changeImage(1)">❯</button>
- <div class="viewer-actions">
-  <button onclick="downloadImage()">⬇ Download</button>
-  <button onclick="closeViewer()">Close</button>
- </div>
-</div>
 
 <script>
 const designs = Array.from({length:10},(_,i)=>({
  id:i+1,
  image:"design-"+String(i+1).padStart(2,"0")+".jpg",
- name:"Mehndi Design "+(i+1),
+ name:"MEHANDI DESIGN "+String(i+1).padStart(2,"0"),
  category:"simple"
 }));
 
-let favourites=JSON.parse(localStorage.getItem("punamFavourites")||"[]");
-let currentIndex=0;
-let currentFilter="all";
+let current=0;
+let visibleDesigns=[...designs];
+let favourites=JSON.parse(
+ localStorage.getItem("punamFavourites")||"[]"
+);
 
-const grid=document.getElementById("grid");
-const empty=document.getElementById("empty");
+const image=document.getElementById("designImage");
+const title=document.getElementById("designTitle");
+const number=document.getElementById("pageNumber");
+const counter=document.getElementById("counter");
+const page=document.getElementById("page");
+const favButton=document.getElementById("favourite");
 
-function renderDesigns(){
- grid.innerHTML="";
- let query=document.getElementById("search").value.toLowerCase();
+function showDesign(index,animate=false,direction=1){
+ if(!visibleDesigns.length)return;
 
- let list=designs.filter((d,i)=>{
-  let matches=d.name.toLowerCase().includes(query);
-  let category=currentFilter==="all" ||
-   (currentFilter==="favourite" && favourites.includes(d.id)) ||
-   d.category===currentFilter;
-  return matches && category;
- });
+ current=Math.max(0,Math.min(index,visibleDesigns.length-1));
 
- empty.style.display=list.length?"none":"block";
+ const design=visibleDesigns[current];
 
- list.forEach(d=>{
-  let card=document.createElement("div");
-  card.className="card";
+ if(animate){
+  page.classList.add("flipping");
 
-  let img=document.createElement("img");
-  img.src=d.image;
-  img.alt=d.name;
-  img.loading="lazy";
-  img.onerror=()=>{img.alt="Image not found: "+d.image;};
-
-  img.addEventListener("click",()=>openViewer(d.id-1));
-
-  let info=document.createElement("div");
-  info.className="card-info";
-
-  let name=document.createElement("span");
-  name.textContent=d.name;
-
-  let fav=document.createElement("button");
-  fav.textContent=favourites.includes(d.id)?"❤️":"♡";
-  fav.onclick=()=>{
-   if(favourites.includes(d.id)){
-    favourites=favourites.filter(x=>x!==d.id);
-   }else{
-    favourites.push(d.id);
-   }
-   localStorage.setItem("punamFavourites",JSON.stringify(favourites));
-   renderDesigns();
-  };
-
-  info.append(name,fav);
-  card.append(img,info);
-  grid.append(card);
- });
-}
-
-function filterDesigns(category,button){
- currentFilter=category;
- document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderDesigns();
-}
-
-document.getElementById("search").addEventListener("input",renderDesigns);
-
-function openViewer(index){
- currentIndex=index;
- updateViewer();
- document.getElementById("viewer").classList.add("show");
- document.body.style.overflow="hidden";
-}
-
-function updateViewer(){
- document.getElementById("bigImage").src=designs[currentIndex].image;
-}
-
-function closeViewer(){
- document.getElementById("viewer").classList.remove("show");
- document.body.style.overflow="";
-}
-
-function changeImage(direction){
- currentIndex=(currentIndex+direction+designs.length)%designs.length;
- updateViewer();
-}
-
-function downloadImage(){
- const link=document.createElement("a");
- link.href=designs[currentIndex].image;
- link.download=designs[currentIndex].image;
- document.body.appendChild(link);
- link.click();
- link.remove();
-}
-
-let touchStartX=0,touchStartY=0;
-document.getElementById("viewer").addEventListener("touchstart",e=>{
- touchStartX=e.changedTouches[0].screenX;
- touchStartY=e.changedTouches[0].screenY;
-},{passive:true});
-
-document.getElementById("viewer").addEventListener("touchend",e=>{
- let dx=e.changedTouches[0].screenX-touchStartX;
- let dy=e.changedTouches[0].screenY-touchStartY;
- if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)){
-  changeImage(dx<0?1:-1);
+  setTimeout(()=>{
+   setContent(design);
+   page.classList.remove("flipping");
+  },320);
+ }else{
+  setContent(design);
  }
-},{passive:true});
+}
 
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeViewer();
- if(e.key==="ArrowRight")changeImage(1);
- if(e.key==="ArrowLeft")changeImage(-1);
+function setContent(design){
+ image.src=design.image;
+ image.alt=design.name;
+ title.textContent=design.name;
+ number.textContent="PAGE "+String(design.id).padStart(2,"0");
+ counter.textContent=
+  String(current+1).padStart(2,"0")+
+  " / "+
+  String(visibleDesigns.length).padStart(2,"0");
+
+ updateFavourite();
+}
+
+function nextPage(){
+ if(current<visibleDesigns.length-1){
+  showDesign(current+1,true,1);
+ }
+}
+
+function previousPage(){
+ if(current>0){
+  showDesign(current-1,true,-1);
+ }
+}
+
+document.getElementById("next").addEventListener("click",nextPage);
+document.getElementById("previous").addEventListener("click",previousPage);
+
+document.querySelectorAll(".toolbar button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".toolbar button")
+   .forEach(b=>b.classList.remove("active"));
+
+  button.classList.add("active");
+
+  const filter=button.dataset.filter;
+
+  if(filter==="all"){
+   visibleDesigns=[...designs];
+  }else if(filter==="favourite"){
+   visibleDesigns=designs.filter(d=>favourites.includes(d.id));
+  }else{
+   visibleDesigns=designs.filter(d=>d.category===filter);
+  }
+
+  current=0;
+  showDesign(0);
+ });
 });
 
-renderDesigns();
+document.getElementById("search").addEventListener("input",e=>{
+ const q=e.target.value.trim().toLowerCase();
+
+ visibleDesigns=designs.filter(d=>
+  d.name.toLowerCase().includes(q) ||
+  String(d.id)===q
+ );
+
+ current=0;
+ showDesign(0);
+});
+
+function updateFavourite(){
+ if(!visibleDesigns.length){
+  favButton.textContent="♡ ADD FAVOURITE";
+  return;
+ }
+
+ const id=visibleDesigns[current].id;
+
+ favButton.textContent=favourites.includes(id)
+  ?"♥ FAVOURITED"
+  :"♡ ADD FAVOURITE";
+}
+
+favButton.addEventListener("click",()=>{
+ if(!visibleDesigns.length)return;
+
+ const id=visibleDesigns[current].id;
+
+ if(favourites.includes(id)){
+  favourites=favourites.filter(x=>x!==id);
+ }else{
+  favourites.push(id);
+ }
+
+ localStorage.setItem(
+  "punamFavourites",
+  JSON.stringify(favourites)
+ );
+
+ updateFavourite();
+});
+
+document.getElementById("download").addEventListener("click",()=>{
+ if(!visibleDesigns.length)return;
+
+ const d=visibleDesigns[current];
+ const a=document.createElement("a");
+
+ a.href=d.image;
+ a.download=d.image;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+});
+
+/* DOUBLE TAP PAGE TURN:
+   Vertical scrolling does not turn pages. */
+
+let lastTap=0;
+let startX=0;
+let startY=0;
+let moved=false;
+
+page.addEventListener("pointerdown",e=>{
+ startX=e.clientX;
+ startY=e.clientY;
+ moved=false;
+});
+
+page.addEventListener("pointermove",e=>{
+ if(Math.abs(e.clientX-startX)>12 ||
+    Math.abs(e.clientY-startY)>12){
+  moved=true;
+ }
+});
+
+page.addEventListener("pointerup",e=>{
+ if(moved)return;
+
+ const now=Date.now();
+ const gap=now-lastTap;
+ const width=page.clientWidth;
+ const x=e.clientX-page.getBoundingClientRect().left;
+
+ if(gap<430){
+  if(x>width/2){
+   nextPage();
+  }else{
+   previousPage();
+  }
+  lastTap=0;
+ }else{
+  lastTap=now;
+ }
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")nextPage();
+ if(e.key==="ArrowLeft")previousPage();
+});
+
+image.addEventListener("error",()=>{
+ image.alt="IMAGE NOT FOUND: "+visibleDesigns[current].image;
+});
+
+showDesign(0);
 </script>
 
 </body>
