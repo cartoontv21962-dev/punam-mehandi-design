@@ -3,276 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff4f5">
-
+<meta name="theme-color" content="#f8e9f1">
 <title>PUNAM MEHANDI DESIGN BOOK</title>
 
 <style>
 *{box-sizing:border-box}
-
-:root{
- --pink:#d87591;
- --dark:#71384d;
- --gold:#c49a55;
- --cream:#fff9f3;
-}
-
 body{
  margin:0;
- font-family:Georgia,serif;
- background:linear-gradient(135deg,#fff5f5,#fffaf1,#fce8ed);
- color:var(--dark);
+ font-family:'Segoe UI',sans-serif;
+ background:linear-gradient(135deg,#fff7fb,#f4eaff,#fff5ed);
+ color:#493044;
 }
-
 header{
  text-align:center;
- padding:25px 12px 18px;
- background:rgba(255,255,255,.75);
- border-bottom:1px solid #efd7d5;
+ padding:28px 15px 22px;
+ background:linear-gradient(135deg,#f8d9e9,#e9dcff);
+ border-radius:0 0 28px 28px;
+ box-shadow:0 5px 20px #b98ca833;
 }
-
-.logo{
- font-size:clamp(25px,5vw,40px);
- font-weight:bold;
- letter-spacing:2px;
- color:#a64f6c;
+header h1{
+ margin:0;
+ font-size:27px;
+ letter-spacing:1px;
+ color:#8d356b;
 }
-
-.subtitle{
- font-size:12px;
- letter-spacing:4px;
- margin-top:8px;
- color:#a17b70;
-}
-
-.flower{
- color:#c49a55;
- font-size:22px;
- margin:7px;
-}
-
-.toolbar,.categories{
- display:flex;
- justify-content:center;
- align-items:center;
- flex-wrap:wrap;
- gap:10px;
- padding:17px 10px;
-}
-
-button,select{
- border:1px solid #e5bdc6;
- background:#fff;
- color:#8d4961;
- border-radius:25px;
- padding:11px 17px;
- font-size:14px;
- cursor:pointer;
-}
-
-button:hover{background:#f9e5eb}
-
-.category.active{
- background:#b65f7b;
- color:#fff;
-}
-
-.book-area{
- width:100%;
- display:flex;
- justify-content:center;
- padding:8px 12px 25px;
-}
-
-.book{
- width:min(94vw,700px);
- min-height:480px;
- background:#fffdf9;
- border:5px solid #ead3b5;
- border-radius:9px;
- box-shadow:0 12px 35px rgba(95,48,57,.16);
- position:relative;
- overflow:hidden;
-}
-
-.page{
- min-height:480px;
- padding:22px 20px 25px;
- display:flex;
- flex-direction:column;
- align-items:center;
- text-align:center;
- animation:show .3s ease;
-}
-
-@keyframes show{
- from{opacity:.4;transform:translateY(5px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-.page-title{
- font-size:22px;
- color:#a64f6c;
- margin:8px 0 15px;
-}
-
-.design-frame{
- width:100%;
- height:min(62vh,570px);
- min-height:280px;
- display:flex;
- align-items:center;
- justify-content:center;
- background:#fffaf6;
- border:1px solid #f0ded2;
- border-radius:8px;
- padding:8px;
-}
-
-.design-frame img{
- max-width:100%;
- max-height:100%;
- object-fit:contain;
- display:block;
-}
-
-.caption{
- margin-top:14px;
- color:#98716b;
- font-size:14px;
-}
-
-.page-number{
+header p{margin:8px 0 0;color:#77566f}
+.email{
+ display:inline-block;
  margin-top:12px;
+ padding:9px 15px;
+ border-radius:30px;
+ background:#fff;
  font-size:12px;
- color:#b99a78;
+ font-weight:700;
+ letter-spacing:.5px;
+ color:#8d356b;
 }
-
-.navigation{
- display:flex;
- justify-content:center;
- align-items:center;
- gap:18px;
- padding:5px 10px 25px;
-}
-
-.navbtn{
- background:#b65f7b;
- color:white;
- border:none;
- min-width:115px;
-}
-
-.navbtn:disabled{
- opacity:.4;
- cursor:not-allowed;
-}
-
-.hint{
+.container{max-width:900px;margin:auto;padding:18px}
+.intro{
  text-align:center;
- color:#9d7a75;
- font-size:13px;
- padding:0 12px 18px;
+ padding:18px 10px;
 }
-
-.modal{
+.intro h2{color:#9b477b;margin-bottom:5px}
+.search{
+ width:100%;
+ padding:14px 17px;
+ border:1px solid #e8c9dc;
+ border-radius:30px;
+ outline:none;
+ background:white;
+ font-size:15px;
+}
+.categories{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ padding:15px 0;
+}
+.categories button{
+ flex-shrink:0;
+ border:0;
+ border-radius:25px;
+ padding:10px 17px;
+ background:#fff;
+ color:#8c4b78;
+ font-weight:600;
+ box-shadow:0 3px 10px #d9b7d633;
+}
+.categories button.active{
+ background:#a64d83;
+ color:white;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.card{
+ background:white;
+ border-radius:17px;
+ overflow:hidden;
+ box-shadow:0 5px 18px #b58ba522;
+}
+.card img{
+ width:100%;
+ display:block;
+ aspect-ratio:3/4;
+ object-fit:cover;
+ background:#f5eaf0;
+}
+.card-info{
+ padding:10px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:5px;
+}
+.card-info span{font-weight:600;font-size:13px}
+.card-info button{
+ border:0;
+ background:#f9e6f1;
+ border-radius:20px;
+ padding:8px 10px;
+ color:#9b477b;
+}
+.empty{
+ display:none;
+ text-align:center;
+ padding:30px;
+ color:#956b88;
+}
+footer{
+ text-align:center;
+ padding:25px 10px;
+ margin-top:25px;
+ background:#f5e2ee;
+ color:#80556f;
+ font-size:13px;
+}
+.viewer{
  display:none;
  position:fixed;
  inset:0;
- background:rgba(30,15,20,.92);
- z-index:99;
+ z-index:100;
+ background:#160d18ed;
  align-items:center;
  justify-content:center;
+ flex-direction:column;
  padding:15px;
 }
-
-.modal img{
- max-width:100%;
- max-height:88vh;
+.viewer.show{display:flex}
+.viewer img{
+ max-width:95%;
+ max-height:75vh;
  object-fit:contain;
+ border-radius:12px;
 }
-
+.viewer-actions{
+ display:flex;
+ gap:12px;
+ margin-top:18px;
+}
+.viewer button{
+ border:0;
+ padding:12px 18px;
+ border-radius:25px;
+ background:#f6ddeb;
+ color:#713b60;
+ font-weight:700;
+}
 .close{
  position:absolute;
- top:15px;
- right:18px;
+ top:17px;
+ right:20px;
+ font-size:28px;
  color:white;
- background:#a64f6c;
- border:none;
- font-size:22px;
+ background:transparent!important;
 }
-
-/* CONTACT SECTION */
-
-.contact-section{
- background:linear-gradient(135deg,#fff0f4,#fffaf2);
- padding:35px 15px;
- text-align:center;
- border-top:2px solid #ead3b5;
-}
-
-.contact-title{
- color:#a64f6c;
- font-size:27px;
- margin-bottom:20px;
-}
-
-.contact-card{
- max-width:450px;
- margin:auto;
- padding:25px 18px;
- background:white;
- border:1px solid #e9cbd0;
- border-radius:20px;
- box-shadow:0 8px 25px #71384d18;
-}
-
-.contact-name{
+.nav{
+ position:absolute;
+ top:50%;
+ transform:translateY(-50%);
  font-size:25px;
- font-weight:bold;
- color:#a64f6c;
- letter-spacing:2px;
- margin-bottom:20px;
 }
-
-.contact-item{
- margin:14px 0;
- color:#71384d;
- font-size:15px;
- overflow-wrap:anywhere;
-}
-
-.contact-item a{
- color:#a64f6c;
- text-decoration:none;
- font-weight:bold;
-}
-
-.contact-button{
- display:inline-block;
- background:#b65f7b;
- color:white!important;
- padding:12px 22px;
- border-radius:30px;
- margin:7px;
- text-decoration:none;
-}
-
-footer{
- text-align:center;
- padding:24px 12px;
- background:#fff;
- color:#a27a78;
- font-size:13px;
- border-top:1px solid #f0dddd;
-}
-
-@media(max-width:600px){
- .book{width:96vw;min-height:400px}
- .page{min-height:400px;padding:15px 13px}
- .design-frame{height:58vh;min-height:260px}
- .page-title{font-size:19px}
- button{padding:10px 13px}
+.prev{left:8px}
+.next{right:8px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ header h1{font-size:34px}
 }
 </style>
 </head>
@@ -280,298 +178,175 @@ footer{
 <body>
 
 <header>
- <div class="flower">✿ ❀ ✿</div>
- <div class="logo">PUNAM MEHANDI</div>
- <div class="subtitle">DESIGN BOOK</div>
- <div class="flower">❀ ✧ ❀</div>
+ <h1>🌸 PUNAM MEHANDI DESIGN BOOK 🌸</h1>
+ <p>Beautiful Mehndi Designs Collection</p>
+ <div class="email">THAKORVISHAL6794@GMAIL.COM</div>
 </header>
 
-<div class="toolbar">
+<div class="container">
 
- <select id="categorySelect" onchange="changeCategory()">
-  <option value="All">All Designs</option>
-  <option value="Bridal">Bridal Mehndi</option>
-  <option value="Arabic">Arabic Mehndi</option>
-  <option value="Gujarati">Gujarati Mehndi</option>
-  <option value="Traditional">Traditional Mehndi</option>
- </select>
+ <section class="intro">
+  <h2>✨ Explore Beautiful Designs ✨</h2>
+  <p>Find your favourite Mehndi design</p>
+ </section>
 
- <button onclick="showFavourites()">♡ Favourites</button>
- <button onclick="zoomImage()">🔍 Zoom</button>
- <button onclick="downloadImage()">⬇ Download</button>
+ <input class="search" id="search" placeholder="🔍 Search Mehndi Designs...">
+
+ <div class="categories">
+  <button class="active" onclick="filterDesigns('all',this)">All Designs</button>
+  <button onclick="filterDesigns('bridal',this)">Bridal</button>
+  <button onclick="filterDesigns('simple',this)">Simple</button>
+  <button onclick="filterDesigns('arabic',this)">Arabic</button>
+  <button onclick="filterDesigns('favourite',this)">❤️ Favourites</button>
+ </div>
+
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty">No designs found 🌸</div>
 
 </div>
-
-<div class="categories">
- <button class="category active" onclick="setCategory('All',this)">All</button>
- <button class="category" onclick="setCategory('Bridal',this)">Bridal</button>
- <button class="category" onclick="setCategory('Arabic',this)">Arabic</button>
- <button class="category" onclick="setCategory('Gujarati',this)">Gujarati</button>
- <button class="category" onclick="setCategory('Traditional',this)">Traditional</button>
-</div>
-
-<main>
-
- <div class="book-area">
-  <div class="book" id="book">
-   <div class="page" id="page"></div>
-  </div>
- </div>
-
- <div class="hint">
-  ✨ पेज पलटने के लिए एक ही तरफ दो बार टैप करें।
-  ऊपर-नीचे स्क्रॉल करने के लिए सामान्य रूप से स्वाइप करें।
- </div>
-
- <div class="navigation">
-  <button class="navbtn" id="prevBtn" onclick="previousPage()">❮ Previous</button>
-  <span id="counter">1 / 100</span>
-  <button class="navbtn" id="nextBtn" onclick="nextPage()">Next ❯</button>
- </div>
-
-</main>
-
-<div class="modal" id="modal" onclick="closeZoom()">
- <button class="close">✕</button>
- <img id="zoomedImage" alt="Mehndi design zoom">
-</div>
-
-<section class="contact-section">
-
- <div class="contact-title">✿ CONTACT US ✿</div>
-
- <div class="contact-card">
-
-  <div class="contact-name">VISHU THAKOR</div>
-
-  <div class="contact-item">
-   📧 EMAIL:
-   <a href="mailto:YOUR_PUBLIC_BUSINESS_EMAIL">
-    ADD PUBLIC BUSINESS EMAIL
-   </a>
-  </div>
-
-  <div class="contact-item">
-   💬 WHATSAPP:
-   CONTACT NUMBER WILL BE ADDED LATER
-  </div>
-
-  <p style="color:#a17b70;font-size:13px">
-   FOR MEHNDI DESIGN ENQUIRIES AND INFORMATION
-  </p>
-
- </div>
-
-</section>
 
 <footer>
- <div class="flower">✿</div>
- PUNAM MEHANDI DESIGN BOOK
- <br><br>
- BEAUTY • ART • CREATIVITY
+ <h3>🌷 PUNAM MEHANDI DESIGN BOOK 🌷</h3>
+ <p>Made with love for Mehndi lovers</p>
+ <p>Contact: THAKORVISHAL6794@GMAIL.COM</p>
 </footer>
 
+<div class="viewer" id="viewer">
+ <button class="close" onclick="closeViewer()">✕</button>
+ <button class="nav prev" onclick="changeImage(-1)">❮</button>
+ <img id="bigImage" src="" alt="Mehndi Design">
+ <button class="nav next" onclick="changeImage(1)">❯</button>
+ <div class="viewer-actions">
+  <button onclick="downloadImage()">⬇ Download</button>
+  <button onclick="closeViewer()">Close</button>
+ </div>
+</div>
+
 <script>
+const designs = Array.from({length:10},(_,i)=>({
+ id:i+1,
+ image:"design-"+String(i+1).padStart(2,"0")+".jpg",
+ name:"Mehndi Design "+(i+1),
+ category:"simple"
+}));
 
-const designs=[];
+let favourites=JSON.parse(localStorage.getItem("punamFavourites")||"[]");
+let currentIndex=0;
+let currentFilter="all";
 
-const categories=[
- "Bridal","Arabic","Gujarati","Traditional"
-];
+const grid=document.getElementById("grid");
+const empty=document.getElementById("empty");
 
-for(let i=1;i<=100;i++){
- designs.push({
-  id:i,
-  title:"Mehndi Design "+i,
-  category:categories[(i-1)%4],
-  image:"images/design-"+String(i).padStart(2,"0")+".jpg"
+function renderDesigns(){
+ grid.innerHTML="";
+ let query=document.getElementById("search").value.toLowerCase();
+
+ let list=designs.filter((d,i)=>{
+  let matches=d.name.toLowerCase().includes(query);
+  let category=currentFilter==="all" ||
+   (currentFilter==="favourite" && favourites.includes(d.id)) ||
+   d.category===currentFilter;
+  return matches && category;
+ });
+
+ empty.style.display=list.length?"none":"block";
+
+ list.forEach(d=>{
+  let card=document.createElement("div");
+  card.className="card";
+
+  let img=document.createElement("img");
+  img.src=d.image;
+  img.alt=d.name;
+  img.loading="lazy";
+  img.onerror=()=>{img.alt="Image not found: "+d.image;};
+
+  img.addEventListener("click",()=>openViewer(d.id-1));
+
+  let info=document.createElement("div");
+  info.className="card-info";
+
+  let name=document.createElement("span");
+  name.textContent=d.name;
+
+  let fav=document.createElement("button");
+  fav.textContent=favourites.includes(d.id)?"❤️":"♡";
+  fav.onclick=()=>{
+   if(favourites.includes(d.id)){
+    favourites=favourites.filter(x=>x!==d.id);
+   }else{
+    favourites.push(d.id);
+   }
+   localStorage.setItem("punamFavourites",JSON.stringify(favourites));
+   renderDesigns();
+  };
+
+  info.append(name,fav);
+  card.append(img,info);
+  grid.append(card);
  });
 }
 
-let currentList=designs;
-let currentIndex=0;
-
-function showPage(){
-
- const item=currentList[currentIndex];
- const page=document.getElementById("page");
-
- page.innerHTML=`
-  <div class="page-title">${item.title}</div>
-
-  <div class="design-frame">
-   <img id="mainImage"
-    src="${item.image}"
-    alt="${item.title}"
-    onerror="this.style.display='none';
-    this.nextElementSibling.style.display='flex';">
-
-   <div style="display:none;flex-direction:column;
-   align-items:center;justify-content:center;
-   height:100%;color:#a56b79;padding:20px">
-    <div style="font-size:45px">❀</div>
-    <h3>MEHNDI DESIGN</h3>
-    <p>DESIGN IMAGE WILL APPEAR HERE</p>
-   </div>
-  </div>
-
-  <div class="caption">${item.category} COLLECTION</div>
-  <div class="page-number">PAGE ${currentIndex+1}</div>
- `;
-
- document.getElementById("counter").textContent=
-  (currentIndex+1)+" / "+currentList.length;
-
- document.getElementById("prevBtn").disabled=currentIndex===0;
-
- document.getElementById("nextBtn").disabled=
-  currentIndex===currentList.length-1;
-}
-
-function nextPage(){
- if(currentIndex<currentList.length-1){
-  currentIndex++;
-  showPage();
- }
-}
-
-function previousPage(){
- if(currentIndex>0){
-  currentIndex--;
-  showPage();
- }
-}
-
-function filterCategory(value){
- currentList=value==="All"
-  ?designs
-  :designs.filter(d=>d.category===value);
-
- currentIndex=0;
- showPage();
-}
-
-function changeCategory(){
- filterCategory(document.getElementById("categorySelect").value);
-}
-
-function setCategory(value,button){
- document.querySelectorAll(".category").forEach(b=>
-  b.classList.remove("active"));
-
+function filterDesigns(category,button){
+ currentFilter=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
  button.classList.add("active");
-
- document.getElementById("categorySelect").value=value;
- filterCategory(value);
+ renderDesigns();
 }
 
-function getFavourites(){
- try{
-  return JSON.parse(localStorage.getItem("punamFavourites")||"[]");
- }catch(e){
-  return [];
- }
+document.getElementById("search").addEventListener("input",renderDesigns);
+
+function openViewer(index){
+ currentIndex=index;
+ updateViewer();
+ document.getElementById("viewer").classList.add("show");
+ document.body.style.overflow="hidden";
 }
 
-function toggleFavourite(){
-
- const item=currentList[currentIndex];
- let fav=getFavourites();
-
- if(fav.includes(item.id)){
-  fav=fav.filter(id=>id!==item.id);
-  alert("REMOVED FROM FAVOURITES");
- }else{
-  fav.push(item.id);
-  alert("SAVED TO FAVOURITES");
- }
-
- localStorage.setItem("punamFavourites",JSON.stringify(fav));
+function updateViewer(){
+ document.getElementById("bigImage").src=designs[currentIndex].image;
 }
 
-function showFavourites(){
-
- const fav=getFavourites();
-
- currentList=designs.filter(d=>fav.includes(d.id));
- currentIndex=0;
-
- if(currentList.length===0){
-  alert("NO FAVOURITES SAVED YET");
-  currentList=designs;
- }
-
- showPage();
+function closeViewer(){
+ document.getElementById("viewer").classList.remove("show");
+ document.body.style.overflow="";
 }
 
-function zoomImage(){
-
- const item=currentList[currentIndex];
-
- document.getElementById("zoomedImage").src=item.image;
- document.getElementById("modal").style.display="flex";
-}
-
-function closeZoom(){
- document.getElementById("modal").style.display="none";
+function changeImage(direction){
+ currentIndex=(currentIndex+direction+designs.length)%designs.length;
+ updateViewer();
 }
 
 function downloadImage(){
-
- const item=currentList[currentIndex];
-
- const a=document.createElement("a");
- a.href=item.image;
- a.download="PUNAM-MEHNDI-"+item.id+".jpg";
- a.click();
+ const link=document.createElement("a");
+ link.href=designs[currentIndex].image;
+ link.download=designs[currentIndex].image;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
 }
 
-/* DOUBLE TAP TO TURN PAGE */
-
-let lastTapTime=0;
-let firstTapX=0;
-let firstTapY=0;
-
-const book=document.getElementById("book");
-
-book.addEventListener("touchend",function(e){
-
- if(e.changedTouches.length!==1)return;
-
- const t=e.changedTouches[0];
- const x=t.clientX;
- const y=t.clientY;
- const now=Date.now();
-
- if(
-  Math.abs(x-firstTapX)>35 ||
-  Math.abs(y-firstTapY)>35 ||
-  now-lastTapTime>450
- ){
-  lastTapTime=now;
-  firstTapX=x;
-  firstTapY=y;
-  return;
- }
-
- if(now-lastTapTime<=450){
-
-  const rect=book.getBoundingClientRect();
-  const middle=rect.left+rect.width/2;
-
-  if(x>middle){
-   nextPage();
-  }else{
-   previousPage();
-  }
-
-  lastTapTime=0;
- }
-
+let touchStartX=0,touchStartY=0;
+document.getElementById("viewer").addEventListener("touchstart",e=>{
+ touchStartX=e.changedTouches[0].screenX;
+ touchStartY=e.changedTouches[0].screenY;
 },{passive:true});
 
-showPage();
+document.getElementById("viewer").addEventListener("touchend",e=>{
+ let dx=e.changedTouches[0].screenX-touchStartX;
+ let dy=e.changedTouches[0].screenY-touchStartY;
+ if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)){
+  changeImage(dx<0?1:-1);
+ }
+},{passive:true});
 
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeViewer();
+ if(e.key==="ArrowRight")changeImage(1);
+ if(e.key==="ArrowLeft")changeImage(-1);
+});
+
+renderDesigns();
 </script>
 
 </body>
